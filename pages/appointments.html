@@ -1,11 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments — Torque</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span>Torque</div>
+    <nav>
+      <a href="dashboard.html">Today</a>
+      <a href="appointments.html" class="active">Appointments</a>
+      <a href="customers.html">Customers</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="history.html">Service history</a>
+      <a href="billing.html">Billing</a>
+    </nav>
+    <div class="user">
+      <div class="avatar" id="userInitials">RS</div>
+      <div><strong id="userName">Ravi S.</strong><small>Service advisor</small></div>
+    </div>
+    <button class="btn logout" id="logoutBtn">Log out</button>
+  </aside>
+
+  <main>
+    <header class="page-head"><h1>Appointments</h1></header>
+
+    <form class="card form" id="appointmentForm">
+      <h2 class="full" style="margin:0">Book a service</h2>
+      <label>Customer phone<input type="tel" name="phone" placeholder="98450 12345" required></label>
+      <label>Vehicle number<input type="text" name="vehicle_no" placeholder="KA 05 MJ 2231" required></label>
+      <label>Service type
+        <select name="service_type" required>
+          <option value="">Choose a service</option>
+          <option>General service</option><option>Oil change</option>
+          <option>Brake repair</option><option>AC repair</option><option>Body work</option>
+        </select>
+      </label>
+      <label>Mechanic
+        <select name="mechanic"><option value="">Assign later</option><option>Suresh</option><option>Imran</option><option>Kiran</option></select>
+      </label>
+      <label>Date<input type="date" name="date" required></label>
+      <label>Time<input type="time" name="time" required></label>
+      <label class="full">Customer's complaint<textarea name="notes" rows="3" placeholder="Noise from front wheel when braking"></textarea></label>
+      <div class="full actions"><button type="reset" class="btn">Clear</button><button type="submit" class="btn btn-primary">Book service</button></div>
+    </form>
+
+    <div class="filter-bar" id="statusFilter">
+      <button class="active" data-status="all">All</button>
+      <button data-status="booked">Booked</button>
+      <button data-status="in-progress">In progress</button>
+      <button data-status="done">Done</button>
+      <button data-status="cancelled">Cancelled</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Vehicle</th><th>Service</th><th>Status</th><th></th></tr></thead>
+        <tbody id="appointmentTable">
+          <tr><td>10 Dec</td><td>1:00 pm</td><td>Anita Rao</td><td><span class="plate">KA 03 NC 1120</span></td><td>Periodic service</td><td><span class="pill pill-booked">Booked</span></td>
+            <td class="row-actions"><button class="btn btn-sm">Start job</button><button class="btn btn-sm">Cancel</button></td></tr>
+          <tr><td>10 Dec</td><td>10:00 am</td><td>Ramesh K.</td><td><span class="plate">KA 05 MJ 2231</span></td><td>General service</td><td><span class="pill pill-in-progress">In progress</span></td>
+            <td class="row-actions"><button class="btn btn-sm">Mark done</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,11 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today — Torque</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span>Torque</div>
+    <nav>
+      <a href="dashboard.html" class="active">Today</a>
+      <a href="appointments.html">Appointments</a>
+      <a href="customers.html">Customers</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="history.html">Service history</a>
+      <a href="billing.html">Billing</a>
+    </nav>
+    <div class="user">
+      <div class="avatar" id="userInitials">RS</div>
+      <div><strong id="userName">Ravi S.</strong><small>Service advisor</small></div>
+    </div>
+    <button class="btn logout" id="logoutBtn">Log out</button>
+  </aside>
+
+  <main>
+    <header class="page-head">
+      <h1 id="todayDate">Thursday, 10 December</h1>
+      <a href="appointments.html" class="btn btn-primary">Book a service</a>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b id="statBooked">14</b><span>Vehicles booked today</span></div>
+      <div class="stat"><b id="statInBay">6</b><span>In the bays now</span></div>
+      <div class="stat"><b id="statReady">3</b><span>Ready for pickup</span></div>
+      <div class="stat"><b id="statBilled">₹48,200</b><span>Billed today</span></div>
+    </div>
+
+    <h2>Service bays</h2>
+    <div class="bays" id="bayBoard">
+      <article class="bay status-progress">
+        <header><span class="bay-no">Bay 1</span><span class="tag">In progress</span></header>
+        <p class="plate">KA 05 MJ 2231</p>
+        <p>Honda City · General service</p>
+        <div class="progress"><i style="width:60%"></i></div>
+        <small>Mechanic: Suresh · ETA 3:30 pm</small>
+      </article>
+      <article class="bay status-waiting">
+        <header><span class="bay-no">Bay 2</span><span class="tag">Waiting for parts</span></header>
+        <p class="plate">KA 01 AB 9087</p>
+        <p>Maruti Swift · Clutch plate</p>
+        <div class="progress"><i style="width:35%"></i></div>
+        <small>Mechanic: Imran · Parts due 2 pm</small>
+      </article>
+      <article class="bay status-done">
+        <header><span class="bay-no">Bay 3</span><span class="tag">Ready</span></header>
+        <p class="plate">KA 53 P 4410</p>
+        <p>Hyundai Creta · Brake pads</p>
+        <div class="progress"><i style="width:100%"></i></div>
+        <small>Mechanic: Kiran · Customer notified</small>
+      </article>
+      <article class="bay status-free">
+        <header><span class="bay-no">Bay 4</span><span class="tag">Free</span></header>
+        <p>Next: Tata Nexon at 1:00 pm</p>
+      </article>
+    </div>
+
+    <h2>Next appointments</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Customer</th><th>Vehicle</th><th>Service</th><th>Status</th></tr></thead>
+        <tbody id="todayTable">
+          <tr><td>1:00 pm</td><td>Anita Rao</td><td><span class="plate">KA 03 NC 1120</span></td><td>Periodic service</td><td><span class="pill pill-booked">Booked</span></td></tr>
+          <tr><td>2:30 pm</td><td>Farhan Ali</td><td><span class="plate">KA 04 MK 7781</span></td><td>AC repair</td><td><span class="pill pill-booked">Booked</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="app.js"></script>
 </body>
 </html>

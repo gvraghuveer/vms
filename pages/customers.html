@@ -1,11 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers — Torque</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span>Torque</div>
+    <nav>
+      <a href="dashboard.html">Today</a>
+      <a href="appointments.html">Appointments</a>
+      <a href="customers.html" class="active">Customers</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="history.html">Service history</a>
+      <a href="billing.html">Billing</a>
+    </nav>
+    <div class="user">
+      <div class="avatar" id="userInitials">RS</div>
+      <div><strong id="userName">Ravi S.</strong><small>Service advisor</small></div>
+    </div>
+    <button class="btn logout" id="logoutBtn">Log out</button>
+  </aside>
+
+  <main>
+    <header class="page-head">
+      <h1>Customers</h1>
+      <div class="tools">
+        <input type="search" class="search" id="customerSearch" placeholder="Search by name or phone">
+        <button class="btn btn-primary" id="addCustomerBtn">Add customer</button>
+      </div>
+    </header>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Vehicles</th><th>Last visit</th><th></th></tr></thead>
+        <tbody id="customerTable">
+          <tr><td><span class="customer-name"><span class="avatar">AR</span>Anita Rao</span></td><td>98450 12345</td><td>anita@mail.com</td><td>2</td><td>12 Nov 2026</td>
+            <td class="row-actions"><button class="btn btn-sm">Edit</button><button class="btn btn-sm">Delete</button></td></tr>
+          <tr><td><span class="customer-name"><span class="avatar">FA</span>Farhan Ali</span></td><td>99001 44321</td><td>farhan@mail.com</td><td>1</td><td>02 Oct 2026</td>
+            <td class="row-actions"><button class="btn btn-sm">Edit</button><button class="btn btn-sm">Delete</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty hidden" id="customerEmpty"><strong>No customers yet</strong>Add your first customer to start booking services.</div>
+
+    <div class="modal" id="customerModal">
+      <form class="modal-box" id="customerForm">
+        <div class="modal-head"><h2 style="margin:0">Add customer</h2><button type="button" class="modal-close" aria-label="Close">×</button></div>
+        <div class="form">
+          <label class="full">Full name<input type="text" name="name" required></label>
+          <label>Phone<input type="tel" name="phone" required></label>
+          <label>Email<input type="email" name="email"></label>
+          <label class="full">Address<textarea name="address" rows="2"></textarea></label>
+          <div class="full actions"><button type="button" class="btn modal-close-btn">Cancel</button><button type="submit" class="btn btn-primary">Save customer</button></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="app.js"></script>
 </body>
 </html>

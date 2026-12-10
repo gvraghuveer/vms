@@ -1,11 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in — Torque</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    
+<body class="login-page">
+  <form class="login-box" id="loginForm">
+    <div class="brand"><span class="brand-mark"></span>Torque</div>
+    <p>Log in to manage today's services.</p>
+    <label>Email<input type="email" name="email" id="email" required autocomplete="username"></label>
+    <label>Password<input type="password" name="password" id="password" required autocomplete="current-password"></label>
+    <div class="field-error hidden" id="loginError">Wrong email or password. Check them and try again.</div>
+    <button type="submit" class="btn btn-primary">Log in</button>
+    <div class="login-foot">Staff accounts are created by the service centre admin.</div>
+  </form>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="app.js"></script>
 </body>
 </html>

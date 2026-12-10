@@ -28,12 +28,17 @@ async function result(request) {
 
 const VEHICLE_DETAILS = '*, customers(name, phone, email, address)';
 const APPOINTMENT_DETAILS =
-  '*, vehicles(reg_number, make, model, customers(name, phone))';
+  '*, vehicles(reg_number, make, model, odometer_km, customers(name, phone)), service_records(id)';
 const INVOICE_DETAILS =
   '*, service_records(description, service_date, mileage_km, labour_cost, parts_cost, vehicles(reg_number, make, model, customers(name, phone, address)))';
 
 export async function getUser() {
   const supabaseClient = client();
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (!sessionData.session) return null;
+
   const { data, error } = await supabaseClient.auth.getUser();
   if (error) throw error;
   if (!data.user) return null;
@@ -178,9 +183,27 @@ export async function getServiceHistory(vehicleId) {
   return result(
     client()
       .from('service_records')
-      .select('*, invoices(*)')
+      .select('*, invoices(*), appointments(mechanic)')
       .eq('vehicle_id', vehicleId)
       .order('service_date', { ascending: false }),
+  );
+}
+
+export async function completeAppointmentWithInvoice({
+  appointmentId,
+  mileageKm,
+  labourCost,
+  partsCost,
+  gstPercent,
+}) {
+  return result(
+    client().rpc('complete_appointment_with_invoice', {
+      p_appointment_id: appointmentId,
+      p_mileage_km: mileageKm,
+      p_labour_cost: labourCost,
+      p_parts_cost: partsCost,
+      p_gst_percent: gstPercent,
+    }),
   );
 }
 

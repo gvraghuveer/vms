@@ -375,6 +375,8 @@ async function appointmentsPage() {
   const filterButtons = document.querySelectorAll('#statusFilter button');
   let selectedStatus = null;
   const table = $('#appointmentTable');
+  const completionModal = $('#completionModal');
+  const completionForm = $('#completionForm');
 
   const render = () => {
     const items = selectedStatus
@@ -392,8 +394,12 @@ async function appointmentsPage() {
             ? `<button class="btn btn-sm" data-action="In Progress" data-id="${esc(appointment.id)}">Start job</button>`
             : ''}${['Scheduled', 'In Progress'].includes(appointment.status)
             ? `<button class="btn btn-sm" data-action="Cancelled" data-id="${esc(appointment.id)}">Cancel</button>`
-            : ''}${appointment.status === 'In Progress'
-            ? `<button class="btn btn-sm" data-action="Completed" data-id="${esc(appointment.id)}">Mark done</button>`
+            : ''}${appointment.status === 'In Progress' ||
+                (appointment.status === 'Completed' &&
+                  !(Array.isArray(appointment.service_records)
+                    ? appointment.service_records.length
+                    : appointment.service_records))
+            ? `<button class="btn btn-sm" data-action="Completed" data-id="${esc(appointment.id)}">${appointment.status === 'Completed' ? 'Create invoice' : 'Complete & invoice'}</button>`
             : ''}</td>
         </tr>`).join('')
       : '<tr><td colspan="7">No appointments for this filter.</td></tr>';
@@ -415,8 +421,33 @@ async function appointmentsPage() {
   listen('#appointmentTable', 'click', async (event) => {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
+    if (button.dataset.action === 'Completed') {
+      const appointment = appointments.find((item) => item.id === button.dataset.id);
+      if (!appointment) throw new Error('Appointment not found. Refresh and try again.');
+      completionForm.elements.appointment_id.value = appointment.id;
+      completionForm.elements.mileage_km.value = appointment.vehicles.odometer_km ?? '';
+      setModalOpen(completionModal, true);
+      return;
+    }
     await db.setAppointmentStatus(button.dataset.id, button.dataset.action);
     toast(`Appointment ${button.dataset.action.toLowerCase()}`);
+    await load();
+  });
+  completionModal?.querySelectorAll('.modal-close, .modal-close-btn').forEach((button) => {
+    button.addEventListener('click', () => setModalOpen(completionModal, false));
+  });
+  submit('#completionForm', async (values, form) => {
+    const invoiceId = await db.completeAppointmentWithInvoice({
+      appointmentId: values.appointment_id,
+      mileageKm: Number(values.mileage_km),
+      labourCost: Number(values.labour_cost),
+      partsCost: Number(values.parts_cost),
+      gstPercent: Number(values.gst_percent),
+    });
+    setModalOpen(completionModal, false);
+    form.reset();
+    form.elements.gst_percent.value = '18';
+    toast(`Service completed. Invoice #${String(invoiceId).slice(0, 8).toUpperCase()} created.`);
     await load();
   });
   submit('#appointmentForm', async (values, form) => {
@@ -473,9 +504,11 @@ async function historyPage() {
       const invoice = Array.isArray(record.invoices)
         ? record.invoices[0]
         : record.invoices;
+      const mechanic = record.appointments?.mechanic;
       return `<li><time>${esc(formatDate(record.service_date))}</time>
         <h3>${esc(record.description)}</h3>
         <p>${record.mileage_km == null ? '' : `${Number(record.mileage_km).toLocaleString('en-IN')} km · `}
+          ${mechanic ? `Mechanic: ${esc(mechanic)} · ` : ''}
           ${invoice ? `${money(invoice.total)} · ${esc(invoice.status)}` : 'Invoice not available'}</p>
         <p class="parts">Labour ${money(record.labour_cost)} · Parts ${money(record.parts_cost)}</p></li>`;
     }).join('');
@@ -502,6 +535,7 @@ async function historyPage() {
 
 async function billingPage() {
   let invoices = [];
+  let selectedInvoiceId = new URLSearchParams(location.search).get('invoice');
   const status = $('#invoiceStatus');
   const markPaidButton = $('#markPaidBtn');
   const invoiceItems = $('#invoiceItems');
@@ -536,11 +570,15 @@ async function billingPage() {
           return `<tr><td>INV-${invoice.id.slice(0, 8).toUpperCase()}</td>
             <td>${esc(vehicle.customers.name)}</td><td><span class="plate">${esc(vehicle.reg_number)}</span></td>
             <td>${esc(formatDate(invoice.issued_at))}</td><td class="num">${money(invoice.total)}</td>
-            <td>${statusBadge(invoice.status)}</td></tr>`;
+            <td>${statusBadge(invoice.status)}</td>
+            <td><button class="btn btn-sm" data-invoice-id="${esc(invoice.id)}">View</button></td></tr>`;
         }).join('')
-      : '<tr><td colspan="6">No invoices yet.</td></tr>';
+      : '<tr><td colspan="7">No invoices yet.</td></tr>';
     if (invoices.length) {
-      renderInvoice(invoices[0]);
+      const selectedInvoice = invoices.find((invoice) => invoice.id === selectedInvoiceId);
+      const invoice = selectedInvoice || invoices[0];
+      selectedInvoiceId = invoice.id;
+      renderInvoice(invoice);
     } else {
       $('#invoice h2').textContent = 'No invoice selected';
       status.textContent = 'No invoices';
@@ -553,6 +591,14 @@ async function billingPage() {
     }
   };
 
+  listen('#invoiceTable', 'click', (event) => {
+    const button = event.target.closest('button[data-invoice-id]');
+    if (!button) return;
+    const invoice = invoices.find((item) => item.id === button.dataset.invoiceId);
+    if (!invoice) throw new Error('Invoice not found. Refresh and try again.');
+    selectedInvoiceId = invoice.id;
+    renderInvoice(invoice);
+  });
   listen('#markPaidBtn', 'click', async () => {
     const invoiceId = markPaidButton.dataset.invoiceId;
     if (!invoiceId || markPaidButton.disabled) return;

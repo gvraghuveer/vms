@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Service history — Torque</title>
+  <title>Service history &mdash; Torque</title>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css?v=20261210-skeleton-only">
 </head>
 <body>
   <aside class="sidebar">
@@ -19,8 +19,8 @@
       <a href="billing.html">Billing</a>
     </nav>
     <div class="user">
-      <div class="avatar" id="userInitials">RS</div>
-      <div><strong id="userName">Ravi S.</strong><small>Service advisor</small></div>
+      <div class="avatar" id="userInitials">...</div>
+      <div><strong id="userName">Loading...</strong><small>Service advisor</small></div>
     </div>
     <button class="btn logout" id="logoutBtn">Log out</button>
   </aside>
@@ -28,30 +28,19 @@
   <main>
     <header class="page-head">
       <h1>Service history</h1>
-      <input type="search" class="search" id="historySearch" placeholder="Enter vehicle number">
+      <input type="search" class="search" id="historySearch" placeholder="Filter by vehicle, make, model, or customer">
     </header>
 
-    <div class="card" style="margin-bottom:1.5rem">
-      <p class="plate">KA 05 MJ 2231</p>
-      <h3 style="margin-top:.5rem">Honda City 2021 · Anita Rao</h3>
-    </div>
-
     <ol class="timeline" id="historyList">
-      <li><time>12 Nov 2026</time><h3>Brake pads replaced</h3>
-        <p>38,100 km · Mechanic: Kiran · ₹6,400</p>
-        <p class="parts">Parts: front brake pads, brake fluid</p></li>
-      <li><time>04 Jun 2026</time><h3>General service</h3>
-        <p>31,800 km · Mechanic: Suresh · ₹4,850</p>
-        <p class="parts">Parts: engine oil, oil filter, air filter</p></li>
-      <li><time>15 Jan 2026</time><h3>Wheel alignment</h3>
-        <p>27,250 km · Mechanic: Imran · ₹1,200</p></li>
+      <li class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span></li>
+      <li class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span></li>
     </ol>
-    <div class="empty hidden" id="historyEmpty"><strong>No services found</strong>Check the vehicle number, or book its first service.</div>
+    <div class="empty hidden" id="historyEmpty"></div>
   </main>
 
   <div class="toast hidden" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
-  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/script.js?v=20261210-skeleton"></script>
 </body>
 </html>

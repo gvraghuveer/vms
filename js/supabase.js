@@ -179,14 +179,14 @@ export async function findVehicleByReg(regNumber) {
   );
 }
 
-export async function getServiceHistory(vehicleId) {
-  return result(
-    client()
-      .from('service_records')
-      .select('*, invoices(*), appointments(mechanic)')
-      .eq('vehicle_id', vehicleId)
-      .order('service_date', { ascending: false }),
-  );
+export async function getServiceHistory(vehicleId = null) {
+  let query = client()
+    .from('service_records')
+    .select('*, invoices(*), appointments(mechanic)')
+    .order('service_date', { ascending: false });
+
+  if (vehicleId) query = query.eq('vehicle_id', vehicleId);
+  return result(query);
 }
 
 export async function completeAppointmentWithInvoice({

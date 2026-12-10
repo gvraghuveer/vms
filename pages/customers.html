@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Customers — Torque</title>
+  <title>Customers &mdash; Torque</title>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css?v=20261210-skeleton-only">
 </head>
 <body>
   <aside class="sidebar">
@@ -19,8 +19,8 @@
       <a href="billing.html">Billing</a>
     </nav>
     <div class="user">
-      <div class="avatar" id="userInitials">RS</div>
-      <div><strong id="userName">Ravi S.</strong><small>Service advisor</small></div>
+      <div class="avatar" id="userInitials">...</div>
+      <div><strong id="userName">Loading...</strong><small>Service advisor</small></div>
     </div>
     <button class="btn logout" id="logoutBtn">Log out</button>
   </aside>
@@ -38,10 +38,7 @@
       <table>
         <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Vehicles</th><th>Last visit</th><th></th></tr></thead>
         <tbody id="customerTable">
-          <tr><td><span class="customer-name"><span class="avatar">AR</span>Anita Rao</span></td><td>98450 12345</td><td>anita@mail.com</td><td>2</td><td>12 Nov 2026</td>
-            <td class="row-actions"><button class="btn btn-sm">Edit</button><button class="btn btn-sm">Delete</button></td></tr>
-          <tr><td><span class="customer-name"><span class="avatar">FA</span>Farhan Ali</span></td><td>99001 44321</td><td>farhan@mail.com</td><td>1</td><td>02 Oct 2026</td>
-            <td class="row-actions"><button class="btn btn-sm">Edit</button><button class="btn btn-sm">Delete</button></td></tr>
+          <tr aria-hidden="true"><td><span class="skeleton skeleton-line"></span></td><td><span class="skeleton skeleton-line short"></span></td><td><span class="skeleton skeleton-line"></span></td><td><span class="skeleton skeleton-line short"></span></td><td><span class="skeleton skeleton-line short"></span></td><td><span class="skeleton skeleton-line short"></span></td></tr>
         </tbody>
       </table>
     </div>
@@ -49,12 +46,12 @@
 
     <div class="modal" id="customerModal">
       <form class="modal-box" id="customerForm">
-        <div class="modal-head"><h2 style="margin:0">Add customer</h2><button type="button" class="modal-close" aria-label="Close">×</button></div>
+        <div class="modal-head"><h2 style="margin:0">Add customer</h2><button type="button" class="modal-close" aria-label="Close">&times;</button></div>
         <div class="form">
-          <label class="full">Full name<input type="text" name="name" required></label>
-          <label>Phone<input type="tel" name="phone" required></label>
-          <label>Email<input type="email" name="email"></label>
-          <label class="full">Address<textarea name="address" rows="2"></textarea></label>
+          <label class="full">Full name<input type="text" name="name" minlength="2" maxlength="100" autocomplete="name" required></label>
+          <label>Phone (10-digit Indian mobile)<input type="tel" name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" autocomplete="tel" required></label>
+          <label>Email<input type="email" name="email" maxlength="254" autocomplete="email"></label>
+          <label class="full">Address<textarea name="address" rows="2" minlength="5" maxlength="500"></textarea></label>
           <div class="full actions"><button type="button" class="btn modal-close-btn">Cancel</button><button type="submit" class="btn btn-primary">Save customer</button></div>
         </div>
       </form>
@@ -64,6 +61,6 @@
   <div class="toast hidden" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
-  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/script.js?v=20261210-skeleton"></script>
 </body>
 </html>

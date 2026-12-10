@@ -1,11 +1,82 @@
+billing:
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing — Torque</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span>Torque</div>
+    <nav>
+      <a href="dashboard.html">Today</a>
+      <a href="appointments.html">Appointments</a>
+      <a href="customers.html">Customers</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="history.html">Service history</a>
+      <a href="billing.html" class="active">Billing</a>
+    </nav>
+    <div class="user">
+      <div class="avatar" id="userInitials">RS</div>
+      <div><strong id="userName">Ravi S.</strong><small>Service advisor</small></div>
+    </div>
+    <button class="btn logout" id="logoutBtn">Log out</button>
+  </aside>
+
+  <main>
+    <header class="page-head">
+      <h1>Billing</h1>
+      <div class="tools">
+        <button class="btn" onclick="window.print()">Print invoice</button>
+        <button class="btn btn-primary" id="markPaidBtn">Mark as paid</button>
+      </div>
+    </header>
+
+    <div class="card invoice" id="invoice">
+      <div class="page-head" style="margin:0">
+        <h2 style="margin:0">Invoice #INV-1042</h2>
+        <span class="pill pill-unpaid" id="invoiceStatus">Unpaid</span>
+      </div>
+      <div class="invoice-meta">
+        <div><small>Billed to</small><strong>Anita Rao</strong><span>98450 12345</span></div>
+        <div><small>Vehicle</small><strong>KA 05 MJ 2231</strong><span>Honda City</span></div>
+        <div><small>Date</small><strong>10 Dec 2026</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+          <tbody id="invoiceItems">
+            <tr><td>Engine oil 5W-30</td><td>4 L</td><td class="num">₹650</td><td class="num">₹2,600</td></tr>
+            <tr><td>Oil filter</td><td>1</td><td class="num">₹350</td><td class="num">₹350</td></tr>
+            <tr><td>Labour — general service</td><td>1</td><td class="num">₹1,500</td><td class="num">₹1,500</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Subtotal</td><td class="num">₹4,450</td></tr>
+            <tr><td colspan="3">GST (18%)</td><td class="num">₹801</td></tr>
+            <tr class="total"><td colspan="3">Total</td><td class="num">₹5,251</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <h2>All invoices</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Invoice</th><th>Customer</th><th>Vehicle</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead>
+        <tbody id="invoiceTable">
+          <tr><td>INV-1042</td><td>Anita Rao</td><td><span class="plate">KA 05 MJ 2231</span></td><td>10 Dec</td><td class="num">₹5,251</td><td><span class="pill pill-unpaid">Unpaid</span></td></tr>
+          <tr><td>INV-1041</td><td>Farhan Ali</td><td><span class="plate">KA 04 MK 7781</span></td><td>09 Dec</td><td class="num">₹3,180</td><td><span class="pill pill-paid">Paid</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="app.js"></script>
 </body>
 </html>
